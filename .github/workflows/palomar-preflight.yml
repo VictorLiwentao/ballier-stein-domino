@@ -1,0 +1,17 @@
+name: Palomar v1.0.0 preflight
+on:
+  push:
+    branches: [palomar/preflight-v1.0.0]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: VictorLiwentao/ballier-stein-domino
+      commit: fd932dcdc6b9d6c6bd12272af52973101b89e171
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: domino495v01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
