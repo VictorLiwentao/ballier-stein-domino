@@ -1,0 +1,7 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["BallierStein.counterexample"],
+  "definition_names": ["BallierStein.Domino.decideCode"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

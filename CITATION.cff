@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of its Lean formalization that you used."
+title: "A non-virtually-free group with decidable domino problem"
+authors:
+  - family-names: Li
+    given-names: Wentao
+  - name: GPT-6.2 Astra (OpenAI)
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: "https://github.com/VictorLiwentao/ballier-stein-domino"
+license: Apache-2.0

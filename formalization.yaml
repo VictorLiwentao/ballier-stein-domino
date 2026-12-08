@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: A non-virtually-free group with decidable domino problem
+  description: >-
+    A two-generator group admits a uniform decision algorithm for the domino
+    problem and contains finite subgroups of unbounded order. Every nonempty
+    subshift of finite type on this group has a point lifted from a finite quotient.
+  authors: [Wentao Li, "GPT-6.2 Astra (OpenAI)"]
+  responsible_maintainers: [Wentao Li]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.DS]
+  msc2020: [20F10, 37B10]
+
+sources:
+  - title: A non-virtually-free group with decidable domino problem
+    authors: [Wentao Li, "GPT-6.2 Astra (OpenAI)"]
+    type: preprint
+    relationship: formalizes
+    location: https://github.com/VictorLiwentao/math/blob/3b3cca6356f51832264f663ea52b8fe54e1a5f22/docs/research-notes/ballier-stein-domino/domino.pdf
+  - title: The domino problem on groups of polynomial growth
+    authors: [Alexis Ballier, Maya Stein]
+    type: article
+    relationship: background
+    id: "doi:10.4171/GGD/439"
+    location: https://doi.org/10.4171/GGD/439
+    note: Conjecture 1.3 gives the characterization refuted by the counterexample.
+  - title: Snakes can be fooled into thinking they live in a tree
+    authors: [Laurent Bartholdi, Ville Salo]
+    type: article
+    relationship: background
+    location: https://doi.org/10.1016/j.tcs.2026.116311
+    note: Supplies the underlying tower construction in the paper.
+
+related_formalizations:
+  - id: https://github.com/VictorLiwentao/math/commit/2d273288f3194fd335d2215849f122bb6d6918c1
+    relationship: builds-on
+    note: The full proof modules from this commit are included directly in this repository.
+
+status:
+  scope: >-
+    The comparison fixes one group, two generators, a single decider for all
+    finite inputs, unbounded finite subgroup orders, absence of a free subgroup
+    of finite index, and a finite-quotient witness for each nonempty shift of finite type.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.35.0, Mathlib, Lake Comparator, executable examples and a Lean kernel replay.
+      prompting_notes: Wentao Li requested a counterexample to the full conjecture and an executable Lean formalization.
+  notes: The paper credits Wentao Li and GPT-6.2 Astra (OpenAI). AI agents assisted with the proof, implementation and verification.
+
+fidelity:
+  divergences: >-
+    Word offsets encode inputs to the executable algorithm. The finite-quotient theorem
+    also accepts patterns with arbitrary offsets in the group. Decidability is witnessed
+    by a concrete total Lean program with a correctness theorem. No running-time bound is claimed.
+
+review:
+  status: self-assessed
+  notes: >-
+    The published proof modules were built and their axioms audited. The all-input
+    theorem was replayed from an empty Lean kernel environment. The readable
+    comparator statement includes the finite-index-free obstruction for the same witness.
+
+alignment:
+  statements:
+    - source: Theorem 1 and its obstruction to virtual freeness
+      lean: BallierStein.counterexample
+      module: Solution
+      status: proved
+      note: The witnesses are the direct limit and the marked generators used in the decision proof.
+    - source: Uniform domino algorithm
+      lean: BallierStein.Domino.decideCode
+      module: SolvedProblems.BallierSteinDomino
+      status: proved
+      note: The proof of correctness identifies the Boolean output with existence of a legal coloring for each input.
