@@ -7,7 +7,7 @@ project:
     A two-generator group admits a uniform decision algorithm for the domino
     problem and contains finite subgroups of unbounded order. Every nonempty
     subshift of finite type on this group has a point lifted from a finite quotient.
-  authors: [Wentao Li, "GPT-6.2 Astra (OpenAI)"]
+  authors: [Wentao Li]
   responsible_maintainers: [Wentao Li]
   license: Apache-2.0
 
