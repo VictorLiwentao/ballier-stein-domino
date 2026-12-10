@@ -8,6 +8,8 @@ Can an algorithm decide whether local coloring rules admit a tiling of an entire
 
 The construction gives more information when the algorithm answers yes. Every nonempty subshift of finite type on this group has a legal coloring pulled back from a finite quotient. The proof constructs the group in stages and preserves the chosen quotient each time it finds such a coloring. [Construction and Theorem 1](SolvedProblems/BallierSteinDomino.lean)
 
+The December 10 manuscript proves that every finite quotient of the group factors through a retained quotient $Q_i$, so their inverse limit is its profinite completion. The corollary has a written proof. [Revised PDF](paper/domino.pdf) · [Lean scope](paper/verification.md#profinite-completion-and-lean-scope)
+
 ## Verify the proof
 
 Install [Lean via elan](https://lean-lang.org/install/). From the repository root, run:
@@ -23,10 +25,12 @@ The project pins Lean and Mathlib to **4.35.0**. The examples exercise the execu
 
 ## Palomar statement
 
+[Palomar entry PALOMAR-2026-12-09-000046, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046) records the formalization at commit 5f3ce24.
+
 The [Challenge](Challenge.lean) defines legal tilings directly from words in the signed generators. Its two placeholders ask for an executable decision function and a proof that it works for every input on one group with no finite-index free subgroup. The [Solution](Solution.lean) supplies the group and discharges each clause. Comparator also checks the named [implementation of the decision function](SolvedProblems/BallierSteinDomino.lean#L30-L33). The finite-quotient conclusion ranges over arbitrary finite alphabets and finite patterns on group elements. [Comparator configuration](comparator.json) · [Formalization metadata](formalization.yaml)
 
 ## Citation and provenance
 
-Wentao Li and GPT-6.2 Astra (OpenAI), *A non-virtually-free group with decidable domino problem*, 2026. Original draft December 7, revised December 8. [LaTeX source](paper/domino.tex) · [Citation metadata](CITATION.cff)
+Wentao Li and GPT-6.2 Astra (OpenAI), *A non-virtually-free group with decidable domino problem*, 2026. Original draft December 7, revised December 10. [LaTeX source](paper/domino.tex) · [Citation metadata](CITATION.cff)
 
-This standalone release preserves the [revised manuscript](https://github.com/VictorLiwentao/math/tree/3b3cca6356f51832264f663ea52b8fe54e1a5f22/docs/research-notes/ballier-stein-domino) and the [original Lean development](https://github.com/VictorLiwentao/math/commit/2d273288f3194fd335d2215849f122bb6d6918c1). [Wentao Li’s research catalogue](https://github.com/VictorLiwentao/math)
+This standalone release builds on the [December 8 manuscript](https://github.com/VictorLiwentao/math/tree/3b3cca6356f51832264f663ea52b8fe54e1a5f22/docs/research-notes/ballier-stein-domino) and the [original Lean development](https://github.com/VictorLiwentao/math/commit/2d273288f3194fd335d2215849f122bb6d6918c1). [Wentao Li’s research catalogue](https://github.com/VictorLiwentao/math)
